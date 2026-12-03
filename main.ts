@@ -9,6 +9,7 @@ const MICRO = 1_000_000n;
 const SLEEVE = 743n * MICRO;
 const RESERVE = 42n * MICRO;
 const PACER = 6n * MICRO;
+const PACER_SYMBOL = 'SPYX';
 const BUY_SLIPPAGE_BPS = 60;
 const SELL_SLIPPAGE_BPS = 120;
 const REBALANCE_EVERY = 311;
@@ -119,13 +120,13 @@ function onBatch(state: BarsState, batch: Batch): OrderInput[] {
   if (scored >= nextFlip && filled < FILLED_TARGET) {
     while (nextFlip <= scored) nextFlip += FLIP_EVERY;
     if (!pacerHeld) {
-      const order = buyOrder(state, 'SPYX', PACER);
+      const order = buyOrder(state, PACER_SYMBOL, PACER);
       if (order !== null) {
         pacerHeld = true;
         return [order];
       }
     } else {
-      const order = sellWorthOrder(state, 'SPYX', PACER);
+      const order = sellWorthOrder(state, PACER_SYMBOL, PACER);
       if (order !== null) {
         pacerHeld = false;
         return [order];
